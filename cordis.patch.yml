@@ -1,0 +1,3 @@
+- insert:
+    - id: 'dsh-vanity-wallet:main'
+      name: 'dsh-vanity-wallet'

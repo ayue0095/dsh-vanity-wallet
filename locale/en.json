@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Vanity wallet generator",
+    "description": "Adds a Vanity wallet page to the left sidebar. It generates TRON wallets on this machine with several threads until an address has the prefix (after the leading T) or suffix you asked for. Each matching private key is encrypted at once with your passphrase (scrypt + AES-256-GCM) into a local vault and can only be shown on the page with that passphrase. The assistant gets a read-only vanity_wallet_status tool with progress and addresses, never keys or passphrases. It only generates addresses: no signing, no transfers, no network access.",
+    "detail": "docs/DETAIL.md"
+  }
+}

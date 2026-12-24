@@ -1,0 +1,40 @@
+{
+  "name": "dsh-vanity-wallet",
+  "version": "0.1.0",
+  "description": "TRON vanity address generator for DeepSeek Harness: multi-threaded search on this machine, matching keys encrypted into a local vault (scrypt + AES-256-GCM), shown only on the page with the passphrase.",
+  "type": "module",
+  "license": "MIT",
+  "author": "ayue0095",
+  "repository": { "type": "git", "url": "https://github.com/ayue0095/dsh-vanity-wallet.git" },
+  "homepage": "https://github.com/ayue0095/dsh-vanity-wallet#readme",
+  "keywords": ["dsh", "deepseek-harness", "dsh-plugin", "tron", "vanity-address", "wallet"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "lib", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node test/engine.test.mjs && node test/route.test.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "^1.9.8",
+    "@noble/hashes": "^1.8.0"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
